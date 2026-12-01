@@ -1,9 +1,9 @@
-Base de produits dérivée de scan. — export du 2026-10-13
+Base de produits dérivée de WaSupp — export du 2026-12-01
 ==========================================================
 
 Fichiers (CSV, UTF-8, séparateur virgule, compressés en gzip) :
-  - produits.csv.gz : 187552 lignes, 7142189 octets
-  - prix-open-prices.csv.gz : 1018 lignes, 15387 octets
+  - produits.csv.gz : 188444 lignes, 7588576 octets
+  - prix-open-prices.csv.gz : 743 lignes, 10498 octets
 
 LICENCE : Open Database License (ODbL) 1.0
 Texte officiel : https://opendatacommons.org/licenses/odbl/1-0/
@@ -27,7 +27,7 @@ ATTRIBUTION (à reproduire) :
   Étiquettes américaines : Dietary Supplement Label Database (DSLD), Office of Dietary Supplements,
   National Institutes of Health (États-Unis) — https://dsld.od.nih.gov — domaine public.
   Aliments de marque (États-Unis) : USDA FoodData Central — https://fdc.nal.usda.gov — domaine public (CC0 1.0).
-  Base dérivée assemblée par scan..
+  Base dérivée assemblée par WaSupp.
 
 La colonne « sources » indique d'où vient chaque produit. Les produits venant seulement du DSLD ou de
 FoodData Central sont dans le domaine public ; ils sont publiés ici avec le reste, sous ODbL, comme
@@ -36,12 +36,12 @@ une seule base.
 COLONNES de produits.csv.gz :
   gtin              code-barres sur 14 chiffres (zéros à gauche)
   name, brand       nom et marque
-  cat               catégorie attribuée par scan. (whey, creatine, magnesium…)
+  cat               catégorie attribuée par WaSupp (whey, creatine, magnesium…)
   quantity          contenance indiquée
   serving_size      portion indiquée
-  dose_g / dose_n / dose_u   dose par prise retenue par scan. (grammes, ou nombre d'unités + unité)
+  dose_g / dose_n / dose_u   dose par prise retenue par WaSupp (grammes, ou nombre d'unités + unité)
   dose_src          origine de la dose : etiquette, photo (lue sur la photo de l'étiquette), texte,
-                    unite (produit à l'unité), habituelle (valeur type choisie par scan., pas l'étiquette)
+                    unite (produit à l'unité), habituelle (valeur type choisie par WaSupp, pas l'étiquette)
   kcal_100g, protein_100g, sugars_100g, carbs_100g        pour 100 g
   kcal_serving, protein_serving, sugars_serving, carbs_serving  par portion
   additives_n       nombre d'additifs
@@ -53,7 +53,7 @@ COLONNES de produits.csv.gz :
 COLONNES de prix-open-prices.csv.gz : gtin, price, currency, store, date, url (page Open Prices).
 
 NON INCLUS : les prix relevés sur les sites des boutiques (autres conditions d'utilisation), les notes
-calculées par scan. (œuvres produites, art. 4.3 de l'ODbL), les photos.
+calculées par WaSupp (œuvres produites, art. 4.3 de l'ODbL), les photos.
 
 Données fournies sans garantie d'exactitude ni d'exhaustivité. Signaler une erreur : voir la page
 Support du site.

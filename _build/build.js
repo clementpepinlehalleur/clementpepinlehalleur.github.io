@@ -17,7 +17,7 @@ const load = (f) => {
   return m.exports;
 };
 const L = load(P('legal_ts'));
-const EN = { ...load(P('legal_en_ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'accord1711.ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'legal2511.ts')).extra.en }; // + accord Mes traitements (17 nov. 2026)
+const EN = { ...load(P('legal_en_ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'accord1711.ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'legal2511.ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'legal2711.ts')).extra.en, ...load(path.resolve(path.dirname(P('legal_en_ts')), 'finitions2711.ts')).extra.en }; // + accord Mes traitements (17 nov. 2026)
 const LIBS = JSON.parse(fs.readFileSync(P('licenses_json'), 'utf8'));
 
 const NAME = CFG.name;
@@ -94,7 +94,10 @@ FAIT dans mobile/src/data/legal.ts (politique 1.5) : « En bref », section « P
 profil ni de santé, catégories bloquées, formulaire RGPD de Google, ATT sur iPhone, réglage « Choix pour les publicités »,
 achat WaSupp+ payé par Apple / Google), service Google AdMob, bases légales, conservation, transfert États-Unis (DPF), droits,
 « aucune publicité » retiré des mentions (ABOUT).
-RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliation) dès réception du SIRET ; hors site :
+FAIT le 27 nov. 2026 (audit juridique, politique 1.6) : gratuité (« financé par la publicité », WaSupp+), article « WaSupp+ (achat) »
+des CGU, consentement explicite pour les données de santé (art. 9.2.a), Web3Forms retiré (non utilisé : app Mail), méthode des
+classements, sources Compl'Alim et doses, éditeur « entrepreneur individuel (EI) », TVA art. 293 B, directeur de la publication.
+RESTE : SIRET, adresse (ou domiciliation) et téléphone dans LEGAL (legal.ts), vides donc masqués, dès réception du SIRET ; hors site :
 étiquettes de confidentialité de l'App Store, « Sécurité des données » du Play Store.`;
 
 /* ---------- politique de confidentialité (même rendu que mobile/scripts/legal/html.js) ---------- */
@@ -132,7 +135,7 @@ ${sections}
 /* ---------- accueil ---------- */
 function home() {
   const body = `<h1>${esc(CFG.tagline_fr)}</h1>
-<p class="lead">${esc(NAME)} est une application gratuite pour iPhone et Android. Scannez le code-barres d'un complément alimentaire : vous voyez sa note, ce que contient l'étiquette et les alertes utiles.</p>
+<p class="lead">${esc(NAME)} est une application pour iPhone et Android, gratuite et financée par la publicité. Scannez le code-barres d'un complément alimentaire : vous voyez sa note, ce que contient l'étiquette et les alertes utiles.</p>
 <div class="card">
 <h2>Ce que fait l'app</h2>
 <ul class="plain">
@@ -143,7 +146,7 @@ function home() {
 </div>
 <div class="card">
 <h2>Sans compte, sans serveur</h2>
-<p>L'app est gratuite et ne demande aucun compte. Ce que vous saisissez (profil, placard, traitements, allergies) reste sur votre téléphone : l'éditeur n'y a jamais accès.</p>
+<p>${esc(L.FREE_LINE)} L'app ne demande aucun compte. Ce que vous saisissez (profil, placard, traitements, allergies) reste sur votre téléphone : l'éditeur n'y a jamais accès.</p>
 <p><a href="confidentialite/">Lire la politique de confidentialité</a></p>
 </div>
 <div class="card">
@@ -163,20 +166,22 @@ function home() {
 </ul>
 <div class="card" lang="en">
 <h2>In English</h2>
-<p>${esc(NAME)} is a free app that scores dietary supplements from their label. No account, no server: your data stays on your phone. Coming soon to the App Store and Google Play.</p>
+<p>${esc(NAME)} is an app that scores dietary supplements from their label. ${esc(EN[L.FREE_LINE])} No account, no server: your data stays on your phone. Coming soon to the App Store and Google Play.</p>
 <p><a href="privacy/">Privacy policy</a> &#183; Support: ${mail()}</p>
 </div>`;
-  return page({ dir: '', lang: 'fr', title: `${NAME} : compléments alimentaires, la note de l'étiquette`, desc: `${NAME} : ${CFG.tagline_fr} Gratuit, sans compte.`, body, other: ['English', 'privacy', 'en'] });
+  return page({ dir: '', lang: 'fr', title: `${NAME} : compléments alimentaires, la note de l'étiquette`, desc: `${NAME} : ${CFG.tagline_fr} Gratuit avec publicité, sans compte.`, body, other: ['English', 'privacy', 'en'] });
 }
 
 /* ---------- mentions légales, avertissement, méthode, CGU ---------- */
 function mentions() {
+  // statut, SIRET, adresse, téléphone, TVA, directeur de la publication : lus dans LEGAL (legal.ts) ; une ligne vide est masquée
+  const F = Object.fromEntries(['status', 'siret', 'address', 'phone', 'vat', 'director'].map((k) => [k, String(L.LEGAL[k] || '').trim()]));
   const body = `<h1>Mentions légales et conditions d'utilisation</h1>
 <p class="meta">Dernière mise à jour des conditions : ${esc(date(L.TERMS_DATE, 'fr'))}</p>
 <section>
 <h2>Éditeur</h2>
-<p><strong>Éditeur de l'application et du site</strong> : ${esc(EDITOR)}, particulier.<br>
-<strong>Contact</strong> : ${mail()}</p>
+<p><strong>Éditeur de l'application et du site</strong> : ${esc(EDITOR)}${F.status ? `, ${esc(F.status)}` : ''}.<br>
+${F.siret ? `<strong>SIRET</strong> : ${esc(F.siret)}<br>\n` : ''}${F.address ? `<strong>Adresse</strong> : ${esc(F.address)}<br>\n` : ''}${F.phone ? `<strong>Téléphone</strong> : ${esc(F.phone)}<br>\n` : ''}${F.vat ? `${esc(F.vat)}.<br>\n` : ''}${F.director ? `<strong>Directeur de la publication</strong> : ${esc(F.director)}<br>\n` : ''}<strong>Contact</strong> : ${mail()}</p>
 </section>
 <section>
 <h2>Hébergement</h2>
@@ -295,10 +300,10 @@ function support() {
 <p>Une question, un problème, une erreur dans une fiche ? Écrivez à ${mail()}.</p>
 <p class="small" lang="en">Questions in English are welcome at the same address.</p>
 </div>
-${q('Faut-il un compte ? Est-ce payant ?', `Non. ${esc(NAME)} est gratuit et ne demande aucun compte.`)}
+${q('Faut-il un compte ? Est-ce payant ?', `Aucun compte n'est demandé. ${esc(L.FREE_LINE)}`)}
 ${q('Comment supprimer mes données ?',
     `Vos données sont seulement sur votre téléphone. Pour les effacer : dans l'app, Profil › « Tout effacer ». Vous pouvez aussi désinstaller l'app : tout ce qu'elle a enregistré sur le téléphone disparaît.`,
-    `Si la sauvegarde de votre téléphone (iCloud ou Google) est activée, une copie peut s'y trouver : elle est gérée par Apple ou Google, sous votre compte.`,
+    `Sur iPhone, elles ne sont pas copiées dans la sauvegarde iCloud. Sur Android, si la sauvegarde Google est activée, une copie peut s'y trouver, sous votre compte : les données de santé y restent chiffrées et ne peuvent pas être lues sur un autre téléphone.`,
     `L'éditeur ne détient aucune de vos données : il n'a rien à effacer de son côté. <a href="../confidentialite/">Politique de confidentialité</a>.`)}
 ${q('Signaler une erreur de note ou de donnée',
     `Écrivez à ${mail()} en indiquant le <strong>code-barres</strong> du produit (les chiffres sous les barres), son nom et ce qui vous semble faux. Une photo de l'étiquette aide beaucoup.`,

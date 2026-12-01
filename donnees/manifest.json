@@ -1,29 +1,29 @@
 {
- "date": "2026-10-13",
+ "date": "2026-12-01",
  "files": [
   {
    "file": "produits.csv.gz",
-   "rows": 187552,
-   "bytes": 7142189
+   "rows": 188444,
+   "bytes": 7588576
   },
   {
    "file": "prix-open-prices.csv.gz",
-   "rows": 1018,
-   "bytes": 15387
+   "rows": 743,
+   "bytes": 10498
   }
  ],
  "stats": {
-  "sans_source": 0,
+  "sans_source": 19952,
   "origine_retiree": 20,
-  "prix_boutiques_exclus": 556,
+  "prix_boutiques_exclus": 514,
   "par_source": {
-   "dsld": 93824,
-   "openfoodfacts": 81606,
-   "dsld+openfoodfacts": 3601,
-   "usda_fdc": 5883,
-   "openfoodfacts+usda_fdc": 2286,
-   "dsld+openfoodfacts+usda_fdc": 208,
-   "dsld+usda_fdc": 144
+   "openfoodfacts": 85241,
+   "dsld": 91079,
+   "usda_fdc": 5985,
+   "openfoodfacts+usda_fdc": 2148,
+   "dsld+openfoodfacts": 3647,
+   "dsld+openfoodfacts+usda_fdc": 202,
+   "dsld+usda_fdc": 142
   }
  }
 }

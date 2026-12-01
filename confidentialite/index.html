@@ -17,7 +17,10 @@ FAIT dans mobile/src/data/legal.ts (politique 1.5) : « En bref », section « P
 profil ni de santé, catégories bloquées, formulaire RGPD de Google, ATT sur iPhone, réglage « Choix pour les publicités »,
 achat WaSupp+ payé par Apple / Google), service Google AdMob, bases légales, conservation, transfert États-Unis (DPF), droits,
 « aucune publicité » retiré des mentions (ABOUT).
-RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliation) dès réception du SIRET ; hors site :
+FAIT le 27 nov. 2026 (audit juridique, politique 1.6) : gratuité (« financé par la publicité », WaSupp+), article « WaSupp+ (achat) »
+des CGU, consentement explicite pour les données de santé (art. 9.2.a), Web3Forms retiré (non utilisé : app Mail), méthode des
+classements, sources Compl'Alim et doses, éditeur « entrepreneur individuel (EI) », TVA art. 293 B, directeur de la publication.
+RESTE : SIRET, adresse (ou domiciliation) et téléphone dans LEGAL (legal.ts), vides donc masqués, dès réception du SIRET ; hors site :
 étiquettes de confidentialité de l'App Store, « Sécurité des données » du Play Store.
 -->
 <header class="top"><div class="wrap">
@@ -26,7 +29,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 </div></header>
 <main><div class="wrap">
 <h1>Politique de confidentialité de WaSupp</h1>
-<p class="meta">Dernière mise à jour : 25 novembre 2026 &#183; version 1.5</p>
+<p class="meta">Dernière mise à jour : 27 novembre 2026 &#183; version 1.6</p>
 <div class="card accent">
 <h2>En bref</h2>
 <p>WaSupp n&#39;a pas de serveur et pas de compte. Ce que vous saisissez (profil, placard, traitements, allergies, expériences) reste sur votre téléphone : l&#39;éditeur n&#39;y a jamais accès.</p>
@@ -37,7 +40,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <section>
 <h2>1. Qui est responsable ?</h2>
 <p>L&#39;éditeur de WaSupp, indiqué dans les Mentions légales. Pour toute question sur vos données, écrivez à l&#39;adresse de contact.</p>
-<p><strong>Éditeur</strong> : Clement Pepin Lehalleur<br><strong>Contact</strong> : <a href="mailto:scanapp.contact@protonmail.com">scanapp.contact@protonmail.com</a></p>
+<p><strong>Éditeur</strong> : Clément Pepin Lehalleur<br><strong>Contact</strong> : <a href="mailto:scanapp.contact@protonmail.com">scanapp.contact@protonmail.com</a></p>
 </section>
 <section>
 <h2>2. Données gardées sur votre téléphone</h2>
@@ -49,7 +52,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <p>Apple Santé, si vous le connectez : poids, entraînements, sommeil et protéines mangées dans la journée, en lecture seule. L&#39;app n&#39;écrit rien dans Apple Santé.</p>
 <p>Ces données servent seulement à faire fonctionner l&#39;app pour vous : besoins du jour, alertes (allergènes, surdosage, interactions), rappels. Elles ne sont ni envoyées à l&#39;éditeur, ni vendues, ni utilisées pour de la publicité.</p>
 <p>La photo d&#39;une étiquette est lue sur le téléphone. Elle n&#39;est jamais envoyée.</p>
-<p>Elles peuvent être copiées dans la sauvegarde de votre téléphone (iCloud ou Google) si vous l&#39;avez activée. Cette sauvegarde est gérée par Apple ou Google, sous votre compte.</p>
+<p>Sur iPhone, elles ne sont pas copiées dans la sauvegarde iCloud. Sur Android, elles peuvent être copiées dans la sauvegarde Google si vous l&#39;avez activée, sous votre compte ; les données de santé y restent chiffrées et ne peuvent pas être lues sur un autre téléphone.</p>
 </section>
 <section>
 <h2>3. Services contactés par l&#39;app</h2>
@@ -64,7 +67,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <tr><td>Overpass API</td><td>Vous ouvrez « Magasins proches » avec la position du téléphone, hors iPhone ou si Plans d&#39;Apple ne trouve rien.</td><td>Une position arrondie à environ 100 m et le rayon de recherche. L&#39;app n&#39;enregistre pas votre position.</td><td>FOSSGIS e.V. (Allemagne), données OpenStreetMap.</td></tr>
 <tr><td>Nominatim</td><td>Vous cherchez une ville ou un code postal dans « Magasins proches ».</td><td>Le texte saisi.</td><td>Fondation OpenStreetMap (Royaume-Uni).</td></tr>
 <tr><td>Plans d&#39;Apple / Google Maps</td><td>Vous cherchez des magasins proches sur iPhone, affichez la carte des magasins ou touchez « Itinéraire ».</td><td>Recherche de magasins : une position arrondie à environ 100 m. Carte : la zone affichée. Itinéraire : l&#39;emplacement du magasin choisi.</td><td>Apple (iPhone) ou Google (Android).</td></tr>
-<tr><td>Web3Forms</td><td>Vous envoyez un message avec « Signaler un problème ».</td><td>Le type et le texte du message, l&#39;e-mail de réponse si vous le donnez, le produit concerné s&#39;il y en a un et, si la case est cochée, la version de l&#39;app, le système, la langue et le pays. Le message est ensuite remis à l&#39;adresse de contact de l&#39;éditeur.</td><td>Web3Creative (Inde), serveurs Amazon Web Services. Avec « Envoyer avec Mail », le message part de votre propre messagerie.</td></tr>
+<tr><td>Signaler un problème</td><td>Vous envoyez un message avec « Signaler un problème ».</td><td>L&#39;app ouvre l&#39;application Mail de votre téléphone avec un message prérempli : le type et le texte du message, le produit concerné s&#39;il y en a un et, si la case est cochée, la version de l&#39;app, le système, la langue et le pays. Vous l&#39;envoyez vous-même, depuis votre propre adresse e-mail, à l&#39;adresse de contact de l&#39;éditeur. L&#39;app elle-même n&#39;envoie rien.</td><td>Votre service de messagerie, puis Proton AG (Suisse), qui héberge la boîte de contact de l&#39;éditeur.</td></tr>
 <tr><td>Google AdMob</td><td>Sans WaSupp+, au lancement de l&#39;app et pour chaque publicité.</td><td>Voir « Publicités » ci-dessous.</td><td>Google Ireland Limited (Irlande) et Google LLC (États-Unis).</td></tr>
 <tr><td>Liens externes</td><td>Vous touchez un lien : avis officiel de rappel, prix d&#39;une boutique, source d&#39;une étude.</td><td>La page s&#39;ouvre dans votre navigateur.</td><td>Le site visité, selon ses propres règles.</td></tr>
 </tbody>
@@ -100,7 +103,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <h2>7. Bases légales</h2>
 <p>Recherches que vous lancez (produit inconnu, magasins, carte) : exécution du service demandé (article 6.1.b du RGPD).</p>
 <p>Vérification des rappels : intérêt légitime à vous prévenir d&#39;un rappel de produit (article 6.1.f du RGPD).</p>
-<p>Données de santé : elles restent sur le téléphone et l&#39;éditeur ne les reçoit pas. Vous choisissez de les saisir, et pouvez les effacer à tout moment.</p>
+<p>Données de santé (traitements, allergies, poids, Apple Santé) : votre consentement explicite (article 9.2.a du RGPD), donné dans l&#39;app et retirable à tout moment. Elles sont chiffrées sur le téléphone et ne sont jamais transmises à l&#39;éditeur.</p>
 <p>Messages de « Signaler un problème » : réponse à votre demande (article 6.1.b du RGPD).</p>
 <p>Publicités personnalisées et accès à l&#39;identifiant publicitaire : votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment.</p>
 <p>Publicités non personnalisées : intérêt légitime à financer l&#39;app gratuite (article 6.1.f du RGPD), ou votre consentement quand le formulaire de Google le demande.</p>
@@ -115,7 +118,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <section>
 <h2>9. Transferts hors de l&#39;Union européenne</h2>
 <p>Nominatim est opéré depuis le Royaume-Uni, pays reconnu par l&#39;Union européenne comme offrant une protection adéquate. Apple et Google appliquent leurs propres règles.</p>
-<p>Web3Forms est opéré depuis l&#39;Inde : un message envoyé directement avec « Signaler un problème » quitte l&#39;Union européenne. Pour l&#39;éviter, choisissez « Envoyer avec Mail ».</p>
+<p>Les messages de « Signaler un problème » arrivent dans la boîte de contact de l&#39;éditeur, hébergée par Proton en Suisse, pays reconnu lui aussi comme offrant une protection adéquate.</p>
 <p>Google peut traiter les données des publicités aux États-Unis, dans le cadre du Data Privacy Framework entre l&#39;Union européenne et les États-Unis.</p>
 </section>
 <section>
@@ -143,7 +146,7 @@ RESTE : mentions légales (statut micro-entreprise, SIREN, adresse ou domiciliat
 <a href="../donnees/">Données ouvertes</a>
 <a href="../support/">Support</a>
 </nav>
-<p>WaSupp &#183; Clement Pepin Lehalleur &#183; <a href="mailto:scanapp.contact@protonmail.com">scanapp.contact@protonmail.com</a></p>
+<p>WaSupp &#183; Clément Pepin Lehalleur &#183; <a href="mailto:scanapp.contact@protonmail.com">scanapp.contact@protonmail.com</a></p>
 </div></footer>
 </body>
 </html>
